@@ -8,18 +8,28 @@ tools="$repo/build/tools"
 out="$example_dir/output"
 mkdir -p "$out/phases"
 
-"$python" "$example_dir/generate.py" \
-  --model "$out/conv3x3.onnx" --output-dir "$out"
-PYTHONPATH="$repo/build/compiler/bindings/python" \
-  "$python" -m iree.compiler.tools.import_onnx "$out/conv3x3.onnx" \
-  -o "$out/conv.torch.mlir"
+case "${1:-}" in
+  "")
+    "$python" "$example_dir/generate.py" \
+      --model "$out/conv3x3.onnx" --output-dir "$out"
+    PYTHONPATH="$repo/build/compiler/bindings/python" \
+      "$python" -m iree.compiler.tools.import_onnx "$out/conv3x3.onnx" \
+      -o "$out/conv.torch.mlir"
 
-pipeline='builtin.module(util.func(iree-linalg-ext-convert-conv2d-to-winograd{replace-all-convs}))'
-"$tools/iree-compile" "$out/conv.torch.mlir" \
-  --iree-input-type=onnx --iree-hal-target-backends=llvm-cpu \
-  --iree-llvmcpu-target-cpu=host \
-  --iree-preprocessing-pass-pipeline="$pipeline" \
-  --dump-compilation-phases-to="$out/phases" -o "$out/conv.vmfb"
+    pipeline='builtin.module(util.func(iree-linalg-ext-convert-conv2d-to-winograd{replace-all-convs}))'
+    "$tools/iree-compile" "$out/conv.torch.mlir" \
+      --iree-input-type=onnx --iree-hal-target-backends=llvm-cpu \
+      --iree-llvmcpu-target-cpu=host \
+      --iree-preprocessing-pass-pipeline="$pipeline" \
+      --dump-compilation-phases-to="$out/phases" -o "$out/conv.vmfb"
+    ;;
+  --run-only)
+    ;;
+  *)
+    printf 'Usage: %s [--run-only]\n' "$0" >&2
+    exit 2
+    ;;
+esac
 
 preprocessing="$out/phases/conv_torch.3.preprocessing.mlir"
 for op in iree_linalg_ext.winograd.{filter,input,output}_transform linalg.batch_matmul; do

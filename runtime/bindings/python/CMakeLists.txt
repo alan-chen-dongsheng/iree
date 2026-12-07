@@ -80,6 +80,13 @@ nanobind_add_module(iree_runtime_bindings_python_PyExtRt
   "vm.cc"
 )
 
+# nanobind adds Python headers as regular includes. Treat them as system
+# headers so warnings from the Python installation don't fail our build.
+target_include_directories(iree_runtime_bindings_python_PyExtRt SYSTEM
+  PRIVATE
+  ${Python_INCLUDE_DIRS}
+)
+
 target_link_libraries(iree_runtime_bindings_python_PyExtRt
   PRIVATE
   iree::async::util::proactor_pool

@@ -1,0 +1,127 @@
+{
+    "cmake.default.buildDirectory": "${workspaceFolder}/build",
+    "cmake.configureArgs": [
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DIREE_ENABLE_ASSERTIONS=ON",
+        "-DIREE_ENABLE_SPLIT_DWARF=ON",
+        "-DIREE_ENABLE_LLD=ON",
+        "-DCMAKE_C_COMPILER_LAUNCHER=ccache",
+        "-DCMAKE_CXX_COMPILER_LAUNCHER=ccache",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/clang++",
+        "-DCMAKE_C_COMPILER=/usr/bin/clang",
+        "-DIREE_BUILD_PYTHON_BINDINGS=ON",
+        "-DPython3_EXECUTABLE=${workspaceFolder}/.venv/bin/python",
+        "-DPYRIGHT_EXECUTABLE=${workspaceFolder}/.venv/bin/pyright",
+        "-DCMAKE_INSTALL_PREFIX=/usr/local/cds_bin",
+        "-DIREE_TARGET_BACKEND_DEFAULTS=OFF",
+        "-DIREE_TARGET_BACKEND_LLVM_CPU=ON",
+        "-DIREE_HAL_DRIVER_DEFAULTS=OFF",
+        "-DIREE_HAL_DRIVER_LOCAL_SYNC=ON",
+        "-DIREE_HAL_DRIVER_LOCAL_TASK=ON"
+    ],
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "cmake.debugConfig": {
+        "cwd": "${workspaceFolder}",
+        "args": [
+            "${workspaceFolder}/alan_iree/onnx_conv_example/output/conv.torch.mlir",
+            "--iree-input-type=onnx",
+            "--iree-hal-target-backends=llvm-cpu",
+            "--iree-llvmcpu-target-cpu=host",
+            // "--iree-preprocessing-pass-pipeline=builtin.module(util.func(iree-linalg-ext-convert-conv2d-to-winograd{replace-all-convs}))",
+            "--dump-compilation-phases-to=${workspaceFolder}/alan_iree/onnx_conv_example/output/phases",
+            "--mlir-print-ir-after-all",
+            "--mlir-print-ir-tree-dir=${workspaceFolder}/alan_iree/onnx_conv_example/output/passes",
+            // "--mlir-timing",
+            "-o",
+            "${workspaceFolder}/alan_iree/onnx_conv_example/output/conv.vmfb"
+        ]
+        // RISC v的输出格式
+        // "args": [
+        //     "${workspaceFolder}/alan_iree/onnx_conv_example/output/conv.torch.mlir",
+        //     "--iree-input-type=onnx",
+        //     "--iree-hal-target-backends=llvm-cpu",
+        //     "--iree-llvmcpu-target-triple=riscv64",
+        //     "--iree-llvmcpu-target-cpu=generic-rv64",
+        //     "--iree-llvmcpu-target-abi=lp64d",
+        //     "--iree-llvmcpu-target-cpu-features=+m,+a,+f,+d,+c",
+        //     "--dump-compilation-phases-to=${workspaceFolder}/alan_iree/onnx_conv_example/output/phases-rv64gc",
+        //     "--mlir-print-ir-after-all",
+        //     "--mlir-print-ir-tree-dir=${workspaceFolder}/alan_iree/onnx_conv_example/output/passes-rv64gc",
+        //     "-o",
+        //     "${workspaceFolder}/alan_iree/onnx_conv_example/output/conv-rv64gc.vmfb"
+        // ]
+    },
+    "files.watcherExclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/CVS": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "build": true,
+        "**/build": true,
+        "**/cmake-build-debug": true,
+        "**/cmake-build-release": true,
+        "tests": true,
+        "third_party": true,
+        "runtime": true,
+        "experimental": true
+    },
+    "cmake.generator": "Ninja",
+    "mlir.enable": true,
+    "mlir.server_path": "build/tools/iree-mlir-lsp-server",
+    "mlir.pdll_enable": true,
+    "mlir.pdll_server_path": "build/llvm-project/bin/mlir-pdll-lsp-server",
+    "mlir.tablegen_enable": true,
+    "mlir.tablegen_server_path": "build/llvm-project/bin/tblgen-lsp-server",
+    "mlir.tablegen_compilation_databases": [
+        "build/tablegen_compile_commands.yml"
+    ],
+    "clangd.arguments": [
+        "--background-index",
+        "--completion-style=bundled",
+        "--header-insertion=never"
+    ],
+    "C_Cpp.suggestSnippets": false,
+    "C_Cpp.autocomplete": "disabled",
+    "C_Cpp.errorSquiggles": "disabled",
+    "C_Cpp.configurationWarnings": "disabled",
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "cmake.options.statusBarVisibility": "visible",
+    "cmake.options.advanced": {
+        "build": {
+            "statusBarVisibility": "inherit",
+            "inheritDefault": "visible"
+        },
+        "launch": {
+            "statusBarVisibility": "icon",
+            "inheritDefault": "visible"
+        },
+        "debug": {
+            "statusBarVisibility": "icon",
+            "inheritDefault": "visible"
+        },
+        "kit": {
+            "statusBarVisibility": "compact",
+            "statusBarLength": 10
+        },
+        "ctest": {
+            "statusBarVisibility": "hidden"
+        },
+        "cpack": {
+            "statusBarVisibility": "hidden"
+        },
+        "workflow": {
+            "statusBarVisibility": "hidden"
+        },
+        "launchTarget": {
+            "statusBarVisibility": "visible"
+        }
+    },
+    "cmake.automaticReconfigure": false,
+    "cmake.autoSelectActiveFolder": false,
+    "cmake.buildArgs": [],
+    "cmake.configureEnvironment": {},
+    "cmake.buildEnvironment": {},
+    "restructuredtext.pythonRecommendation.disabled": true
+}

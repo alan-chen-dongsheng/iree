@@ -58,3 +58,9 @@ build/tools/iree-profile dispatch --dispatch_events --format=jsonl "$out/conv.ir
 
 VM trace 记录原始运行的字节码指令。CPU dispatch 计时来自 HAL 重放阶段，
 可用来查看 dispatch 名称、顺序和各次执行耗时。两种采集都使用已有的 IREE 工具。
+
+## 在 VS Code 调试编译器
+
+1. 首次运行 `./alan_iree/onnx_conv_example/run.sh`，生成 `output/conv.torch.mlir` 和用于校验的张量。
+2. 在 CMake Tools 中用 **CMake: Set Debug Target** 选择 `iree-compile`，再用 **CMake: Debug** 启动编译器。当前工作区的 `.vscode/settings.json` 已配置示例参数。每个 stage 的 IR 在 `output/phases/`，每个 MLIR pass 结束后的 IR 按操作保存在 `output/passes/`，编译阶段计时会显示在调试输出里。
+3. 编译结束后，通过 **Tasks: Run Task** 运行 **ONNX Conv: run VMFB with tracing**。该任务执行刚生成的 VMFB，校验结果并刷新 VM 指令 trace、HAL replay 和 CPU dispatch 计时。终端等效命令为 `./alan_iree/onnx_conv_example/run.sh --run-only`。

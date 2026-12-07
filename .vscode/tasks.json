@@ -1,0 +1,14 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "ONNX Conv: run VMFB with tracing",
+            "type": "process",
+            "command": "${workspaceFolder}/alan_iree/onnx_conv_example/run.sh",
+            "args": [
+                "--run-only"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}
